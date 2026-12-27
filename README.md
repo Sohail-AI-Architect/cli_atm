@@ -39,3 +39,7 @@ npm run lint
 npm run build
 npm test
 ~~~
+
+## Attribution
+
+The original package credits Syeda Shanzay as the author.
