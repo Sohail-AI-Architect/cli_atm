@@ -1,50 +1,41 @@
-# CLI-ATM
+# ATM command-line simulator
 
-A simple **Command Line Interface (CLI) ATM Application** built with **TypeScript**.  
-This project simulates basic ATM functionalities like checking balance, withdrawing, depositing, and exiting the system, all through the terminal.
+Explore withdrawals and fast cash using a temporary demo balance.
 
-## Features
-- User login authentication (PIN-based)
-- Check account balance
-- Deposit money
-- Withdraw money (with balance check)
-- Exit the program gracefully
+[![CI](https://github.com/Sohail-AI-Architect/cli_atm/actions/workflows/ci.yml/badge.svg)](https://github.com/Sohail-AI-Architect/cli_atm/actions/workflows/ci.yml) ![TypeScript](https://img.shields.io/badge/TypeScript-155e75?style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-374151?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-166534)
 
-## Technologies Used
-- **TypeScript**
-- **Node.js**
-- **Inquirer** (for interactive CLI prompts)
+[Check runs](https://github.com/Sohail-AI-Architect/cli_atm/actions) · [Report an issue](https://github.com/Sohail-AI-Architect/cli_atm/issues)
 
-## Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/cli_atm_main.git
-   cd cli_atm_main
+## How it works
 
-Install dependencies:
+Inquirer collects text input. The account class validates decimal strings, converts amounts into safe integer cents and rejects invalid transactions before updating the balance.
 
-npm install
+## Run locally
 
+Use Node.js 24 and npm.
 
-Compile TypeScript (if you want JS build):
+~~~sh
+git clone https://github.com/Sohail-AI-Architect/cli_atm.git
+cd cli_atm
+npm ci
+npm run build
+node main.js
+~~~
 
-tsc
+## Configuration
 
+Use the blank [environment template](.env.example) for local settings. Keep credentials outside Git.
 
-Or run directly with ts-node:
+| Variable | Value |
+| --- | --- |
+| `DEMO_PIN` | |
 
-npx ts-node index.ts
+Set DEMO_PIN in your shell to a disposable value. Never enter a real PIN. The simulator resets on exit.
 
-Usage
+## Verify changes
 
-Run the program in the terminal
-
-Enter your PIN to access the ATM
-
-Choose actions from the menu
-
-Enjoy using your CLI ATM! 🚀
-
-License
-
-This project is licensed under the MIT License.
+~~~sh
+npm run lint
+npm run build
+npm test
+~~~

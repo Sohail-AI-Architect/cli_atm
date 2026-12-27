@@ -1,59 +1,23 @@
-#! /usr/bin/env node
-
+#!/usr/bin/env node
 import inquirer from "inquirer";
-let myBalance = 10000; // Dollar
-let myPin = 1234;
-let pinAnswer = await inquirer.prompt([
-  {
-    name: "pin",
-    message: "Enter your pin",
-    type: "number",
-  },
-]);
+import { BankAccount, verifyPin } from "./account.js";
 
-if (pinAnswer.pin === myPin) {
-  console.log("Corrcet pin code!!!");
-
-  let operationAns = await inquirer.prompt([
-    {
-      name: "operation",
-      message: "Please select option",
-      type: "list",
-      choices: ["withdraw", "fast cash", "check balance"],
-    },
-  ]);
-  if (operationAns.operation === "withdraw") {
-    let amountAns = await inquirer.prompt([
-      {
-        name: "amount",
-        message: "Enter your amount",
-        type: "number",
-      },
-    ]);
-    if (amountAns.amount > myBalance) {
-      console.log("Insufficient balance");
-    }
-    // = += -=
-    else {
-      myBalance -= amountAns.amount;
-      console.log(`your remaining balance is ${myBalance}`);
-    }
-  } else if (operationAns.operation === "fast cash") {
-    let fast = await inquirer.prompt([
-      {
-        name: "fastcash",
-        message: "Select the amount which you withdrawal",
-        type: "list",
-        choices: [1000, 2000, 5000, 10000],
-      },
-    ]);
-    myBalance -= fast.fastcash;
-    console.log(
-      `You have successfully withdrawal ${fast.fastcash} \nYour remaining balance is ${myBalance}`
-    );
-  } else if (operationAns.operation === "check balance") {
-    console.log(`your remaining balance is ${myBalance}`);
-  }
+console.log("ATM simulation. Use a disposable PIN.");
+const { pin } = await inquirer.prompt([{ name: "pin", type: "password", message: "Simulation PIN" }]);
+if (!verifyPin(pin, process.env.DEMO_PIN)) {
+  console.log("Incorrect or unconfigured simulation PIN");
 } else {
-  console.log("Incorrect pin code");
+  const account = new BankAccount(1, 1000000);
+  const { action } = await inquirer.prompt([{
+    name: "action", type: "list", message: "Action", choices: ["Withdraw", "Fast cash", "Balance"]
+  }]);
+  if (action !== "Balance") {
+    const { amount } = await inquirer.prompt([action === "Withdraw"
+      ? { name: "amount", type: "input", message: "Amount" }
+      : { name: "amount", type: "list", message: "Amount", choices: ["1000", "2000", "5000", "10000"] }
+    ]);
+    try { account.withdraw(amount); }
+    catch (error) { console.log(error instanceof Error ? error.message : "Invalid amount"); }
+  }
+  console.log("Balance", account.display());
 }
